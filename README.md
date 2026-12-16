@@ -5,10 +5,21 @@ Ragnarok Offline, sans serveur de jeu.
 
 ## Lancer
 
+Aucune commande a taper : double-cliquer sur le lanceur de votre systeme.
+
+- Windows : `start-windows.bat`
+- macOS : `start-mac.command` (si macOS bloque le fichier au premier
+  lancement : clic droit puis « Ouvrir »)
+- Linux : `start-linux.sh` (executable ; sinon `chmod +x start-linux.sh`)
+
+Chaque lanceur verifie Node.js, installe les dependances au premier
+lancement, demarre le serveur et ouvre le navigateur sur
+http://127.0.0.1:5173.
+
+En ligne de commande, l'equivalent :
+
     npm install
     npm start
-
-Ouvrir l'URL affichee par le serveur (port par defaut de server.js).
 
 ## Structure
 
