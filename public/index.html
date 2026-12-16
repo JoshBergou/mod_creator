@@ -24,7 +24,31 @@
   </header>
 
   <nav class="tabs" id="tab-bar" role="tablist"></nav>
+  <div id="boot-error" class="boot-error" style="display:none"></div>
   <main id="tab-content"></main>
+
+  <script>
+    // Diagnostique visible au lieu d'une page vide : toute erreur de
+    // demarrage est affichee dans le bandeau boot-error.
+    window.addEventListener("error", function (e) {
+      showBootError((e && e.message) || "erreur inconnue");
+    });
+    window.addEventListener("unhandledrejection", function (e) {
+      var r = e && e.reason;
+      showBootError((r && (r.message || String(r))) || "promesse rejetee");
+    });
+    function showBootError(msg) {
+      var el = document.getElementById("boot-error");
+      if (!el) return;
+      el.style.display = "block";
+      el.textContent = "Erreur au chargement : " + msg;
+    }
+    if (location.protocol === "file:") {
+      document.addEventListener("DOMContentLoaded", function () {
+        showBootError("Cette page a ete ouverte en double-clic (file://) : le navigateur bloque les modules et les catalogues de langue. Lancez l'outil avec le lanceur de votre systeme (start-windows.bat, start-mac.command ou start-linux.sh), ou ouvrez http://127.0.0.1:5173 tant que le serveur tourne.");
+      });
+    }
+  </script>
 
   <script type="module" src="js/app.js"></script>
 </body>

@@ -21,6 +21,17 @@ En ligne de commande, l'equivalent :
     npm install
     npm start
 
+## Depannage
+
+- **Page vide (juste le titre)** : la page a ete ouverte en double-clic sur
+  `public/index.html` (mode `file://`) : le navigateur bloque les modules.
+  Utilisez le lanceur de votre systeme, ou ouvrez http://127.0.0.1:5173
+  tant que le serveur tourne. Un bandeau rouge affiche desormais la cause
+  en cas d'erreur de demarrage.
+- **Port 5173 occupe** : fermer l'autre instance ou changer `PORT` dans
+  `server/server.js`.
+- **Node.js absent** : installer Node.js >= 18 depuis https://nodejs.org.
+
 ## Structure
 
 - server/ : serveur Express local (fichiers statiques, /api/write, vendor).

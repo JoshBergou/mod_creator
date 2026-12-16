@@ -16,6 +16,11 @@ app.use(express.static(path.join(__dirname, "..", "public")));
 // sans build, il faut donc les servir tels quels.
 app.use("/src", express.static(path.join(__dirname, "..", "src")));
 
+// Dans le navigateur, les imports relatifs des generateurs resolvent
+// public/js/escape.js en URL /public/js/escape.js : servir aussi le
+// dossier public sous /public (meme contenu qu'a la racine).
+app.use("/public", express.static(path.join(__dirname, "..", "public")));
+
 // JSZip servi depuis node_modules pour l'export ZIP cote navigateur.
 app.get("/vendor/jszip.min.js", (req, res) => {
   res.sendFile(require.resolve("jszip/dist/jszip.min.js"));

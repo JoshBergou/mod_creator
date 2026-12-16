@@ -12,8 +12,14 @@ export async function initI18n(chosen) {
   localStorage.setItem("romc.lang", lang);
   for (const l of [lang, "fr"]) {
     if (!catalogs[l]) {
-      const res = await fetch("js/i18n/" + l + ".json");
-      catalogs[l] = await res.json();
+      try {
+        const res = await fetch("js/i18n/" + l + ".json");
+        catalogs[l] = await res.json();
+      } catch {
+        // Catalogue indisponible (ex: page ouverte en file://) : les
+        // libelles par defaut du code et t(path) restent utilisables.
+        catalogs[l] = {};
+      }
     }
   }
   applyStatic();

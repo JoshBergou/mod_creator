@@ -36,35 +36,46 @@ function show(id) {
 }
 
 async function boot() {
-  const select = document.getElementById("lang-select");
-  select.value = localStorage.getItem("romc.lang") || "fr";
-  await initI18n(select.value);
-  select.addEventListener("change", async () => {
+  try {
+    const select = document.getElementById("lang-select");
+    select.value = localStorage.getItem("romc.lang") || "fr";
     await initI18n(select.value);
-    TABS.forEach((tb) => { if (buttons[tb.id]) buttons[tb.id].textContent = t(tb.label); });
-    applyStatic();
+    select.addEventListener("change", async () => {
+      await initI18n(select.value);
+      TABS.forEach((tb) => { if (buttons[tb.id]) buttons[tb.id].textContent = t(tb.label); });
+      applyStatic();
+      show(currentId);
+    });
+
+    for (const tab of TABS) {
+      const b = document.createElement("button");
+      b.textContent = t(tab.label);
+      b.dataset.id = tab.id;
+      b.setAttribute("role", "tab");
+      b.addEventListener("click", () => show(tab.id));
+      bar.appendChild(b);
+      buttons[tab.id] = b;
+    }
     show(currentId);
-  });
 
-  for (const tab of TABS) {
-    const b = document.createElement("button");
-    b.textContent = t(tab.label);
-    b.dataset.id = tab.id;
-    b.setAttribute("role", "tab");
-    b.addEventListener("click", () => show(tab.id));
-    bar.appendChild(b);
-    buttons[tab.id] = b;
+    document.getElementById("btn-undo").addEventListener("click", () => { state.undo(); show(currentId); });
+    document.getElementById("btn-redo").addEventListener("click", () => { state.redo(); show(currentId); });
+
+    const statusEl = document.getElementById("save-status");
+    setInterval(() => {
+      const at = state.lastSavedAt();
+      statusEl.textContent = at ? t("status.savedAt") + " " + new Date(at).toLocaleTimeString() : t("status.autosave");
+    }, 1000);
+  } catch (e) {
+    showBootError((e && e.message) || String(e));
   }
-  show(currentId);
+}
 
-  document.getElementById("btn-undo").addEventListener("click", () => { state.undo(); show(currentId); });
-  document.getElementById("btn-redo").addEventListener("click", () => { state.redo(); show(currentId); });
-
-  const statusEl = document.getElementById("save-status");
-  setInterval(() => {
-    const at = state.lastSavedAt();
-    statusEl.textContent = at ? t("status.savedAt") + " " + new Date(at).toLocaleTimeString() : t("status.autosave");
-  }, 1000);
+function showBootError(msg) {
+  const el = document.getElementById("boot-error");
+  if (!el) return;
+  el.style.display = "block";
+  el.textContent = "Erreur au chargement de l'interface : " + msg;
 }
 
 boot();
