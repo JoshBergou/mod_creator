@@ -2,7 +2,7 @@
   "app": { "subtitle": "Createur de mods pour Ragnarok Offline, 100% local" },
   "tabs": {
     "mod": "Mod", "npc": "NPC", "mob": "Mob", "item": "Objet", "skill": "Skill",
-    "quest": "Quete", "client": "Client", "preview": "Apercu & Validation", "export": "Export"
+    "quest": "Quete", "grf": "Sprites (GRF)", "client": "Client", "preview": "Apercu & Validation", "export": "Export"
   },
   "status": { "autosave": "Sauvegarde auto", "savedAt": "Projet sauvegarde a", "undo": "Annuler", "redo": "Retablir" },
   "common": { "add": "Ajouter", "remove": "Supprimer", "duplicate": "Dupliquer", "preview": "Apercu genere", "empty": "Aucun element pour le moment.", "demo": "Charger le mod d'exemple" },

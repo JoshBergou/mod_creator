@@ -6,6 +6,7 @@ import { npcTab } from "./tabs/npc.js";
 import { mobTab } from "./tabs/mob.js";
 import { itemTab } from "./tabs/item.js";
 import { skillTab } from "./tabs/skill.js";
+import { grfTab } from "./tabs/grf.js";
 import { questTab } from "./tabs/quest.js";
 import { clientTab } from "./tabs/client.js";
 import { previewTab } from "./tabs/preview.js";
@@ -17,6 +18,7 @@ const TABS = [
   { id: "mob", label: "tabs.mob", tab: mobTab },
   { id: "item", label: "tabs.item", tab: itemTab },
   { id: "skill", label: "tabs.skill", tab: skillTab },
+  { id: "grf", label: "tabs.grf", tab: grfTab },
   { id: "quest", label: "tabs.quest", tab: questTab },
   { id: "client", label: "tabs.client", tab: clientTab },
   { id: "preview", label: "tabs.preview", tab: previewTab },

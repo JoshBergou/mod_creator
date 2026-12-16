@@ -37,13 +37,37 @@ En ligne de commande, l'equivalent :
 - server/ : serveur Express local (fichiers statiques, /api/write, vendor).
 - public/ : interface (HTML, CSS, JS modules, i18n).
 - src/generate/ : generateurs de fichiers de mod (YAML, Lua, scripts NPC, client).
+- src/grf/ : lecteur d'archives .grf et parseurs SPR/ACT (voir plus bas).
 - src/buildMod.js : assemble le mod (chemin -> contenu) pour l'apercu, l'export et les tests.
 - src/validate.js : validations (ids, plages, references, YAML, TODO non verifies).
 - tests/ : tests Vitest (npm test).
 
 ## Onglets
 
-Mod, NPC, Mob, Objet, Skill, Quete, Client, Apercu & Validation, Export.
+Mod, NPC, Mob, Objet, Skill, Quete, Sprites (GRF), Client, Apercu & Validation, Export.
+
+## Lecteur .grf et sprites (onglet Sprites (GRF))
+
+Ouvrez votre data.grf (ou un GRF personnalise) pour lister son contenu,
+rechercher un sprite, le previsualiser (SPR indexe ou animation ACT jouee
+dans un canvas), l'extraire, et copier son nom vers les champs Sprite /
+AegisName / resource. Lecture 100 % locale : le fichier n'est envoye
+nulle part.
+
+- GRF 2.0 et 3.0, encodage des noms euc-kr / windows-1252 / utf-8 (essais
+  automatiques).
+- Donnees chiffrees DES (entrees flags 2/4) : dechiffrement integre.
+- Ressources kRO protegees (entrees 0x80, GRFEditor key-table) : support
+  avec verification XXH128 de chaque ressource.
+- Limites affichees : les entrees ignorees (protection non supportee,
+  chemin invalide) sont listees, jamais silencieuses.
+
+Lecteur et moteur SPR/ACT adaptes de
+[character-forge-npc](https://github.com/Manuuuu21/character-forge-npc)
+(MIT, Copyright (c) 2026 Manuuuu21, voir src/grf/CHARACTER-FORGE-NPC-LICENSE.txt),
+lui-meme inspire de Ragnarok Database Builder ; decryptage DES d'apres
+grf-loader (Vincent Thibault, MIT, src/grf/vendor/grf-des-LICENSE.txt) ;
+hachage xxhash via hash-wasm (MIT, src/grf/vendor/).
 
 ## Export
 

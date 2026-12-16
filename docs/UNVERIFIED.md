@@ -32,3 +32,15 @@ fichiers produits, ou signale comme avertissement par src/validate.js.
   exact de la fenetre (`win.close`) est garde prudent.
 - `api.server.request` : signature verifiee (patches/client/ExtensionRuntime.mjs),
   mais necessite un `bindatcmd` cote serveur pour repondre.
+
+## Lecteur .grf et sprites (src/grf/, onglet Sprites (GRF))
+- Lecteur adapte de character-forge-npc (MIT), eprouve en amont sur de vrais
+  data.grf : GRF 2.0/3.0, DES donnees (flags 2/4), ressources kRO protegees
+  (0x80, cles standard + verification XXH128). Nos tests portent sur des GRF
+  synthetiques ; aucun vrai data.grf n'a ete ouvert dans l'environnement de
+  redaction.
+- Rendu ACT : le canvas (drawComposition) n'est pas teste sous Node (pas de
+  canvas) ; logique de composition (composeAction) testee. Le rendu en jeu
+  n'est pas concerne : l'apercu sert seulement a verifier le sprite.
+- Encodage des noms : essais automatiques euc-kr puis windows-1252 puis
+  utf-8 ; un GRF aux noms dans un autre encodage listera des noms incorrects.
