@@ -1,0 +1,23 @@
+Header:
+  Type: MOB_DB
+  Version: 5
+
+Body:
+  - Id: 1002
+    AegisName: PORING
+    Name: Poring
+    Level: 8
+    Hp: 220
+    Attack: 24
+    Attack2: 34
+    Defense: 5
+    Agi: 12
+    BaseExp: 24
+    JobExp: 16
+    Drops:
+      - Index: 0
+        Item: Jellopy
+        Rate: 9000
+      - Index: 1
+        Item: Red_Potion
+        Rate: 2000

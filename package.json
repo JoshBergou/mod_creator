@@ -1,0 +1,18 @@
+{
+  "name": "ro-mod-creator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Createur visuel de mods pour Ragnarok Offline, 100% local.",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "jszip": "^3.10.1",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

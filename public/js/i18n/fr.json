@@ -1,0 +1,39 @@
+{
+  "app": { "subtitle": "Createur de mods pour Ragnarok Offline, 100% local" },
+  "tabs": {
+    "mod": "Mod", "npc": "NPC", "mob": "Mob", "item": "Objet", "skill": "Skill",
+    "quest": "Quete", "client": "Client", "preview": "Apercu & Validation", "export": "Export"
+  },
+  "status": { "autosave": "Sauvegarde auto", "savedAt": "Projet sauvegarde a", "undo": "Annuler", "redo": "Retablir" },
+  "common": { "add": "Ajouter", "remove": "Supprimer", "duplicate": "Dupliquer", "preview": "Apercu genere", "empty": "Aucun element pour le moment.", "demo": "Charger le mod d'exemple" },
+  "mod": {
+    "project": "Projet",
+    "name": "Nom du mod (slug)",
+    "nameHint": "Minuscules, chiffres, tirets, underscores. C'est le nom du dossier du mod.",
+    "nameError": "Nom invalide : minuscules, chiffres, tirets ou underscores.",
+    "version": "Version",
+    "author": "Auteur",
+    "description": "Description",
+    "requiresApp": "Version minimale de l'app",
+    "requiresAppHint": "Ex : >=1.0.6",
+    "era": "Ere",
+    "eraAny": "Indifferent",
+    "eraRenewal": "Renewal",
+    "eraPrerenewal": "Pre-Renewal",
+    "new": "Nouveau projet",
+    "importZip": "Importer un ZIP",
+    "importFolder": "Importer un dossier",
+    "saveProject": "Enregistrer le projet (JSON)",
+    "importedFiles": "Fichiers importes conserves",
+    "importBadZip": "ZIP illisible.",
+    "importNoModJson": "mod.json absent de l'import."
+  },
+  "export": {
+    "zip": "Telecharger le ZIP", "writeServer": "Ecrire via le serveur local",
+    "writeFsa": "Choisir un dossier (navigateur compatible)",
+    "instructions": "Apres l'export : 1) copier le dossier dans state/mods/ ; 2) redemarrer le serveur depuis Settings, ou l'application si le mod a data/, System/ ou client/ ; 3) verifier les logs du map-server et la liste des mods dans Settings.",
+    "done": "Export termine", "failed": "Echec de l'export", "emptyName": "Renseigner un nom de mod valide dans l'onglet Mod d'abord.",
+    "registry": "Inclure registry/mods/<nom>/ (publication par pull request)",
+    "registryNote": "L'index registry/index.json du depot est genere par scripts/mod-index.py cote depot, pas par cet outil."
+  }
+}

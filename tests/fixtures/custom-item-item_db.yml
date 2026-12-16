@@ -1,0 +1,13 @@
+Header:
+  Type: ITEM_DB
+  Version: 3
+
+Body:
+  - Id: 50001
+    AegisName: Islander_Brew
+    Name: Islander Brew
+    Type: Healing
+    Buy: 400
+    Weight: 70
+    Script: |
+      itemheal rand(120,180),0;
